@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b7a45">
+  <title>Pay ₹7,999</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;
+    padding:24px;background:#f3f6f4;font-family:Arial,sans-serif;color:#17221b}
+    main{width:min(100%,420px);background:#fff;border-radius:20px;padding:28px;
+    box-shadow:0 10px 35px #102b1a18;text-align:center}
+    h1{font-size:34px;margin:8px 0;color:#087b45}p{line-height:1.5;color:#53635a}
+    .upi{font-weight:700;color:#17221b;word-break:break-all}
+    a{display:block;text-decoration:none;background:#087b45;color:#fff;padding:15px;
+    border-radius:12px;font-weight:700;margin-top:20px}
+    small{display:block;margin-top:18px;color:#68766e;line-height:1.5}
+  </style>
+  <script>
+    const paymentUrl = "upi://pay?pa=aman.1026%40superyes&pn=Aman&am=7999.00&cu=INR";
+    function launchPayment() {
+      window.location.href = paymentUrl;
+    }
+    window.addEventListener("load", () => {
+      // Give the page a moment to render; browsers may require a user gesture
+      // before handing off to an installed payment app.
+      setTimeout(launchPayment, 700);
+    });
+  </script>
+</head>
+<body>
+  <main>
+    <p>SECURE UPI PAYMENT</p>
+    <h1>₹7,999.00</h1>
+    <p>Pay to</p>
+    <div class="upi">aman.1026@superyes</div>
+    <a href="upi://pay?pa=aman.1026%40superyes&amp;pn=Aman&amp;am=7999.00&amp;cu=INR">
+      Open UPI Apps
+    </a>
+    <small>If no UPI app opens automatically, tap “Open UPI Apps”. Choose your preferred app and verify the recipient before paying.</small>
+  </main>
+</body>
+</html>
